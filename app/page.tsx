@@ -172,7 +172,7 @@ export default function Home() {
               <div className="border-t border-white/15 pt-4">
                 <h3 className="text-xl font-semibold">VIAJA · Experiencias del visitante</h3>
                 <p className="mt-2 text-[#baccc2]">Explora rutas e itinerarios de muestra en Colonia Tovar. La compra de experiencias aún no está habilitada.</p>
-                <a href="https://viaja-ven-rei-sanchez.vercel.app" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex font-semibold text-[#bdd1c1] underline underline-offset-4">Explorar el demostrador</a>
+                <a href="https://viaja-venezuela-autentica.vercel.app" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex font-semibold text-[#bdd1c1] underline underline-offset-4">Explorar el demostrador</a>
               </div>
             </div>
           </div>
