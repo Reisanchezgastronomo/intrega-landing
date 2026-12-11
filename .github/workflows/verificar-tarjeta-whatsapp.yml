@@ -20,6 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
+      - name: Obtener código del repositorio para pruebas de navegador
+        uses: actions/checkout@v4
       - name: Validar portada definitiva y tarjeta Open Graph en Netlify
         shell: bash
         run: |
