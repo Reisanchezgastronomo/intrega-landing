@@ -40,24 +40,24 @@ const sectors = [
 export default function Home() {
   return (
     <main id="inicio" className="bg-[#0b1115] text-[#f6f3ed]">
-      <section className="relative isolate overflow-hidden border-b border-white/10 px-5 pb-24 pt-36 sm:px-8 md:pb-32 md:pt-44">
+      <section className="relative isolate overflow-hidden border-b border-white/10 px-5 pb-12 pt-24 sm:px-8 md:pb-24 md:pt-36">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_85%_20%,rgba(169,193,174,0.12),transparent_42%),linear-gradient(135deg,#101d23,#0b1115_65%)]" />
         <div className="mx-auto max-w-6xl">
-          <p className="mb-7 text-xs font-semibold uppercase tracking-[0.24em] text-[#b7ccbc]">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-[#b7ccbc]">
             Dirección de operaciones F&B · Producción · Multisede
           </p>
-          <h1 className="max-w-5xl text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl md:text-7xl">
-            Dirección ejecutiva para transformar operaciones gastronómicas y alimentarias.
+          <h1 className="max-w-5xl text-[2rem] font-semibold leading-[1.12] tracking-tight sm:text-5xl md:text-7xl">
+            Dirección ejecutiva para mejorar la operación y la rentabilidad de tu negocio gastronómico.
           </h1>
-          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-[#c4d0cb] md:text-xl">
-            Simplificamos la complejidad operativa, establecemos prioridades y asumimos responsabilidades de dirección para conectar equipos, procesos y rentabilidad.
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#c4d0cb] md:text-xl">
+            Dirigimos equipos, producción y operaciones para reducir pérdidas, mejorar la productividad y crecer con una identidad propia.
           </p>
-          <p className="mt-8 text-base font-medium tracking-wide text-[#d7b98c]">
+          <p className="mt-4 text-sm font-medium tracking-wide text-[#d7b98c]">
             Simplificar para transformar.
           </p>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#bdd1c1] px-7 py-3 font-semibold text-[#102017] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#bdd1c1]">
-              Reservar conversación ejecutiva
+              Conversemos sobre tu negocio
             </a>
             <a href="#modalidades" className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/25 px-7 py-3 font-medium text-white transition-colors hover:border-white/70">
               Conoce cómo trabajamos
@@ -66,7 +66,7 @@ export default function Home() {
               Cuéntanos tu prioridad empresarial
             </a>
           </div>
-          <div className="mt-20 grid gap-6 border-t border-white/15 pt-8 text-sm text-[#aebcb6] sm:grid-cols-3">
+          <div className="mt-10 grid gap-4 border-t border-white/15 pt-8 text-sm text-[#aebcb6] sm:grid-cols-3">
             <p><span className="block font-semibold text-white">Responsabilidad real</span>Mandatos con funciones y autoridad delimitadas.</p>
             <p><span className="block font-semibold text-white">Ejecución verificable</span>Prioridades, responsables, indicadores y seguimiento.</p>
             <p><span className="block font-semibold text-white">Identidad operativa</span>Procesos coherentes con la propuesta de valor del negocio.</p>
@@ -82,7 +82,7 @@ export default function Home() {
           </div>
           <div className="space-y-6 text-lg leading-relaxed text-[#b7c4bd]">
             <p>Una empresa puede vender más y continuar perdiendo margen. Puede tener buenos productos y una operación que dependa demasiado de unas pocas personas.</p>
-            <p>Nuestro trabajo comienza por comprender el negocio, identificar la restricción principal y organizar decisiones ejecutables con la propiedad y el equipo.</p>
+            <p>Partimos de la identidad del negocio: lo que promete a sus clientes. Alineamos su modelo de negocio, sus procesos y su equipo para convertir esa promesa en resultados medibles. Identificamos la restricción principal y acordamos prioridades con la propiedad.</p>
             <div className="grid gap-3 border-t border-white/10 pt-7 text-sm sm:grid-cols-2">
               {["Productividad y control de costes", "Planificación y flujo productivo", "Personas, mandos y estándares", "Experiencia e identidad de marca", "Información para decidir", "Coordinación y continuidad"].map((item) => (
                 <p key={item} className="flex gap-3"><span aria-hidden="true" className="text-[#d7b98c]">—</span>{item}</p>
