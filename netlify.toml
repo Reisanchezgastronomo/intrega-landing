@@ -4,3 +4,10 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Dirección Ejecutiva aprobada: servir el documento estático en la raíz.
+[[redirects]]
+  from = "/"
+  to = "/direccion-ejecutiva.html"
+  status = 200
+  force = true
