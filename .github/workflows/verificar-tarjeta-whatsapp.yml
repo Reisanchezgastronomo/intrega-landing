@@ -5,6 +5,8 @@ on:
     paths:
       - "app/layout.tsx"
       - "app/opengraph-image.tsx"
+      - "package.json"
+      - "scripts/build-share-card.mjs"
       - "next.config.ts"
       - "public/direccion-ejecutiva.html"
       - ".github/workflows/verificar-tarjeta-whatsapp.yml"
@@ -51,7 +53,7 @@ jobs:
                   assert 'VISTA PREVIA PRIVADA' not in html, "Se publicó un elemento de prueba"
                   assert expected_title in html and expected_desc in html, "Portada no actualizada"
                   image=parser.tags.get("og:image")
-                  assert image and image.startswith(base+"opengraph-image"),image
+                  assert image and image.startswith(base+"tarjeta-direccion.png"),image
                   with urlopen(Request(urljoin(base,image),headers=headers),timeout=18) as response:
                       assert response.status==200,response.status
                       assert response.headers.get_content_type()=="image/png"
