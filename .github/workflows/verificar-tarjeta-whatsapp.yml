@@ -5,6 +5,8 @@ on:
     paths:
       - "app/layout.tsx"
       - "app/opengraph-image.tsx"
+      - "next.config.ts"
+      - "public/direccion-ejecutiva.html"
       - ".github/workflows/verificar-tarjeta-whatsapp.yml"
   workflow_dispatch:
 
@@ -14,20 +16,21 @@ permissions:
 jobs:
   vista-previa:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 8
     steps:
-      - name: Validar imagen Open Graph en Netlify
+      - name: Validar portada definitiva y tarjeta Open Graph en Netlify
         shell: bash
         run: |
           python3 - <<'PY'
           from html.parser import HTMLParser
           from urllib.request import Request, urlopen
           from urllib.parse import urljoin
-          import struct
-
+          import struct,time
+          
           base="https://reisanchez-direccion-ejecutiva.netlify.app/"
+          expected_title="Dirección ejecutiva para transformar empresas independientes."
+          expected_desc="Fortalecemos su rentabilidad sin perder lo que las hace únicas."
           headers={"User-Agent":"facebookexternalhit/1.1"}
-
           class Parser(HTMLParser):
               def __init__(self):
                   super().__init__()
@@ -37,19 +40,29 @@ jobs:
                       attrs=dict(attrs)
                       key=attrs.get("property") or attrs.get("name")
                       if key: self.tags[key]=attrs.get("content")
-
-          with urlopen(Request(base,headers=headers),timeout=20) as response:
-              assert response.status==200,response.status
-              html=response.read().decode("utf-8","replace")
-          parser=Parser(); parser.feed(html)
-          image=parser.tags.get("og:image")
-          assert image and image.startswith(base+"opengraph-image"),image
-          with urlopen(Request(urljoin(base,image),headers=headers),timeout=20) as response:
-              assert response.status==200,response.status
-              assert response.headers.get_content_type()=="image/png"
-              data=response.read()
-
-          assert data[:8]==bytes([137,80,78,71,13,10,26,10]),"PNG invalido"
-          assert struct.unpack(">II",data[16:24])==(1200,630),"Tamano invalido"
-          print("OK: Netlify entrega og:image publica, accesible y PNG 1200x630.")
+          for attempt in range(1,19):
+              try:
+                  with urlopen(Request(base,headers=headers),timeout=18) as response:
+                      assert response.status==200, f"Portada HTTP {response.status}"
+                      html=response.read().decode("utf-8","replace")
+                  parser=Parser(); parser.feed(html)
+                  assert parser.tags.get("og:title")==expected_title, "Falta titular comercial aprobado"
+                  assert parser.tags.get("og:description")==expected_desc, "Falta descripción comercial aprobada"
+                  assert 'VISTA PREVIA PRIVADA' not in html, "Se publicó un elemento de prueba"
+                  assert expected_title in html and expected_desc in html, "Portada no actualizada"
+                  image=parser.tags.get("og:image")
+                  assert image and image.startswith(base+"opengraph-image"),image
+                  with urlopen(Request(urljoin(base,image),headers=headers),timeout=18) as response:
+                      assert response.status==200,response.status
+                      assert response.headers.get_content_type()=="image/png"
+                      data=response.read()
+                  assert len(data)>15000,f"Imagen no funcional: {len(data)} bytes"
+                  assert data[:8]==bytes([137,80,78,71,13,10,26,10]),"PNG inválido"
+                  assert struct.unpack(">II",data[16:24])==(1200,630),"Dimensiones incorrectas"
+                  print(f"PUBLICACIÓN VERIFICADA: Netlify 200, titular y descripción, imagen PNG {len(data)} bytes, 1200 x 630.")
+                  break
+              except Exception as exc:
+                  print(f"Control {attempt}/18: {type(exc).__name__}: {exc}",flush=True)
+                  if attempt==18: raise
+                  time.sleep(15)
           PY
