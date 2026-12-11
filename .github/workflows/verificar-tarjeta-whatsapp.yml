@@ -68,3 +68,9 @@ jobs:
                   if attempt==18: raise
                   time.sleep(15)
           PY
+      - name: Navegación real con navegador Chrome (escritorio y móvil)
+        shell: bash
+        run: |
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
+          test -n "$CHROME_BIN"
+          node scripts/verificar-menu-publico.mjs
