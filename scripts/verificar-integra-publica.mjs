@@ -73,7 +73,7 @@ try {
   for(const [label,href] of targets){
     await evaluate("window.scrollTo({top:0,behavior:'instant'})");
     await delay(180);
-    const expression="(()=>{const a=[...document.querySelectorAll('.integra-hero-nav a')].find(x=>x.textContent.trim()==="+JSON.stringify(label)+"); if(!a)return {error:'enlace no encontrado'};const r=a.getBoundingClientRect(); const x=r.left+r.width/2,y=r.top+r.height/2; return {href:a.getAttribute('href'),hit:document.elementFromPoint(x,y)?.closest('a')===a,x,y,w:r.width,h:r.height};})()";
+    const expression="(()=>{const a=[...document.querySelectorAll('.integra-hero-nav a')].find(x=>x.getAttribute('aria-label')==="+JSON.stringify(label)+"); if(!a)return {error:'enlace no encontrado'};const r=a.getBoundingClientRect(); const x=r.left+r.width/2,y=r.top+r.height/2; return {href:a.getAttribute('href'),hit:document.elementFromPoint(x,y)?.closest('a')===a,x,y,w:r.width,h:r.height};})()";
     const info=await evaluate(expression);
     if(info.error||info.href!==href||!info.hit||info.w<12||info.h<12)throw Error(label+": zona de clic incorrecta: "+JSON.stringify(info));
     await cmd("Input.dispatchMouseEvent",{type:"mouseMoved",x:info.x,y:info.y,button:"none"});
