@@ -35,6 +35,18 @@ await sharp({ create: { width: 1200, height: 630, channels: 3, background: "#f6e
 
 // Conservar la dirección antigua de la tarjeta para no romper enlaces compartidos.
 await copyFile(target, "public/tarjeta-venezuela-autentica.png");
+
+// WhatsApp requiere una imagen social liviana (<600 KB). La tarjeta visual
+// aprobada no cambia; JPEG es una compresión del PNG maestro generado arriba.
+const shareImage = "public/tarjeta-venezuela-autentica-20261212-v2.jpg";
+await sharp(target).jpeg({ quality: 88, mozjpeg: true, progressive: true }).toFile(shareImage);
+const shareInfo = await sharp(shareImage).metadata();
+const shareBytes = (await stat(shareImage)).size;
+if (shareInfo.width !== 1200 || shareInfo.height !== 630 ||
+    shareInfo.format !== "jpeg" || shareBytes > 350000 || shareBytes < 10000)
+  throw new Error("Imagen de WhatsApp fuera de rango: " + shareBytes);
+console.log("Venezuela Auténtica: vista WhatsApp JPEG 1200x630 " + shareBytes + " bytes.");
+
 const verify = await sharp(target).metadata();
 if (verify.width !== 1200 || verify.height !== 630 || verify.format !== "png" ||
   (await stat(target)).size < 10000) throw new Error("Tarjeta social OG inválida");
