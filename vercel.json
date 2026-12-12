@@ -1,8 +1,19 @@
 {
-  "rewrites": [
+  "redirects": [
     {
       "source": "/",
-      "destination": "/integra.html"
+      "destination": "https://reisanchez-direccion-ejecutiva.netlify.app/integra",
+      "permanent": true
+    },
+    {
+      "source": "/integra",
+      "destination": "https://reisanchez-direccion-ejecutiva.netlify.app/integra",
+      "permanent": true
+    },
+    {
+      "source": "/integra.html",
+      "destination": "https://reisanchez-direccion-ejecutiva.netlify.app/integra",
+      "permanent": true
     }
   ]
 }
