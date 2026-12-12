@@ -9,6 +9,10 @@ on:
       - "scripts/build-share-card.mjs"
       - "next.config.ts"
       - "public/direccion-ejecutiva.html"
+      - "public/integra.html"
+      - "scripts/build-integra-card.mjs"
+      - "netlify.toml"
+      - "vercel.json"
       - ".github/workflows/verificar-tarjeta-whatsapp.yml"
   workflow_dispatch:
 

@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "prebuild": "node scripts/build-share-card.mjs"
+    "prebuild": "node scripts/build-share-card.mjs && node scripts/build-integra-card.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^1.6.1",

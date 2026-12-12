@@ -11,3 +11,16 @@
   to = "/direccion-ejecutiva.html"
   status = 200
   force = true
+
+# INTEGRA: página independiente en el alojamiento existente, sin alterar Dirección Ejecutiva.
+[[redirects]]
+  from = "/integra"
+  to = "/integra.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/integra/"
+  to = "/integra.html"
+  status = 200
+  force = true
