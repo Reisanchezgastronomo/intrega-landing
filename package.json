@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
     "prebuild": "node scripts/build-share-card.mjs && node scripts/build-integra-card.mjs && node scripts/build-venezuela-card.mjs"
