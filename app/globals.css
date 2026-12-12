@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 :root {
+  --font-inter: Arial, Helvetica, system-ui, sans-serif;
+  --font-jetbrains: ui-monospace, "SFMono-Regular", Menlo, monospace;
   --background: #0b1115;
   --foreground: #f6f3ed;
   --brand-primary: #bdd1c1;
