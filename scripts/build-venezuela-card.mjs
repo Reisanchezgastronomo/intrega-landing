@@ -1,9 +1,14 @@
 import sharp from "sharp";
 import { readFile, stat } from "node:fs/promises";
 const html = await readFile("public/venezuela-autentica.html", "utf8");
-const image = html.match(/<div class="approved-hero"><img[^>]*src="data:image\\/webp;base64,([A-Za-z0-9+/=]+)"/);
-if (!image) throw new Error("Portada Venezuela Auténtica no encontrada");
-const original = Buffer.from(image[1], "base64");
+const marker = 'src="data:image/webp;base64,';
+const heroStart = html.indexOf('<div class="approved-hero">');
+const imageStart = html.indexOf(marker, heroStart);
+if (heroStart < 0 || imageStart < 0) throw new Error("Portada aprobada ausente");
+const base64Start = imageStart + marker.length;
+const base64End = html.indexOf('"', base64Start);
+if (base64End < 0) throw new Error("Portada aprobada truncada");
+const original = Buffer.from(html.slice(base64Start, base64End), "base64");
 const md = await sharp(original).metadata();
 if (md.width !== 1672 || md.height !== 941) throw new Error("Dimensiones originales no coinciden");
 const target = "public/tarjeta-venezuela-autentica.png";
