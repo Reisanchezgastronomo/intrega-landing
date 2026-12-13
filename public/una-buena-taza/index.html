@@ -21,14 +21,84 @@
 <script src="/una-buena-taza/assets/sci-prefill.js" defer></script>
 <script src="/una-buena-taza/assets/sci-attribution.js" defer></script>
 <script src="/una-buena-taza/assets/sci-web-metrics.js" defer></script>
+<style id="ubt-roles-v1">
+/* Recorridos de valor · extensión acotada, conserva el sistema visual existente */
+.role-entry{background:#ece7dd;border-top:1px solid #d4d0c7;border-bottom:1px solid #d4d0c7;padding:clamp(40px,6vw,88px) 0}
+.role-entry h2{font-size:clamp(2.35rem,4.8vw,4.5rem);line-height:1.04;max-width:16ch;margin:8px 0 15px}
+.role-entry-intro{font-size:1rem;color:#454b45;max-width:75ch;margin-bottom:28px}
+.role-entry-kicker,.role-number,.share-kicker{font-family:var(--mono);font-size:.69rem;letter-spacing:.12em;text-transform:uppercase}
+.role-entry-kicker{color:#554c3d}
+.role-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.role-card{background:var(--warm);border:1px solid #cec8ba;padding:clamp(19px,2.5vw,32px);display:flex;flex-direction:column;min-width:0}
+.role-card h3{font-size:clamp(1.85rem,2.6vw,2.7rem);margin:13px 0 14px;line-height:1.04}
+.role-card p{font-size:.93rem;color:#383f38;margin:0 0 18px;flex:1}
+.role-card strong{color:var(--ink)}
+.role-card a{display:inline-block;align-self:start;font-size:.83rem;font-weight:700;text-decoration-thickness:1px;text-underline-offset:4px;padding:8px 0}
+.role-card a:hover{text-decoration-thickness:2px}
+.role-number{color:#7c654e}
+.role-share{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:24px;border-top:1px solid #beb8ae;padding-top:27px}
+.role-share h3{font-size:clamp(1.7rem,2.5vw,2.7rem);margin:8px 0}
+.role-share p{font-size:.92rem;max-width:56ch}
+.role-share .share-example{background:#fdfaf4;border-left:3px solid #a47e60;padding:16px 18px;margin-top:12px}
+.role-share .share-example p{font-family:var(--serif);font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.13;margin:3px 0 9px;color:var(--ink)}
+.role-share .share-example small{display:block;color:#5b625c;font-size:.74rem;line-height:1.5}
+.role-share a{font-size:.84rem;font-weight:700;text-underline-offset:4px}
+@media(max-width:850px){.role-grid{grid-template-columns:1fr}.role-card{padding:24px}.role-card h3{font-size:2.2rem}.role-share{grid-template-columns:1fr;gap:10px}}
+@media(max-width:480px){.role-entry{padding:38px 0}.role-entry h2{font-size:2.4rem}.role-card{padding:20px}.role-card p{font-size:.94rem}.role-share{margin-top:18px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <div id="reading-progress" aria-hidden="true"></div>
-<nav class="topbar" aria-label="Navegación principal"><a class="wordmark" href="#inicio" aria-label="Volver al inicio"><span class="wordmark-mark">RS<span class="wordmark-dot">.</span></span><span class="wordmark-copy">DIRECCIÓN EJECUTIVA<span>TRANSFORMACIÓN · AUTONOMÍA</span></span></a><div class="navlinks"><a href="#idea">La idea</a><a href="#economia">Economía</a><a href="#metodo">Operación</a><a href="#orientacion" class="nav-cta">Tu ficha <span aria-hidden="true">↗</span></a></div></nav>
+<nav class="topbar" aria-label="Navegación principal"><a class="wordmark" href="#inicio" aria-label="Volver al inicio"><span class="wordmark-mark">RS<span class="wordmark-dot">.</span></span><span class="wordmark-copy">DIRECCIÓN EJECUTIVA<span>TRANSFORMACIÓN · AUTONOMÍA</span></span></a><div class="navlinks"><a href="#para-ti">Para ti</a><a href="#idea">La idea</a><a href="#economia">Economía</a><a href="#metodo">Operación</a><a href="#orientacion" class="nav-cta">Tu ficha <span aria-hidden="true">↗</span></a></div></nav>
 <aside id="sci-welcome" class="sci-welcome" hidden role="status"><span id="sci-welcome-label">Tu cuaderno está listo.</span> Explóralo y genera tu ficha empresarial al final.</aside>
 <main id="contenido">
-<header class="hero" id="inicio"><div class="hero-left"><div class="hero-topline"><span>CUADERNOS DE TRANSFORMACIÓN EMPRESARIAL</span><span>N.º 01 / INTEGRA</span></div><div class="hero-title"><p class="eyebrow eyebrow-light">Una decisión cotidiana. Una mirada ejecutiva.</p><h1>Una<br><em>buena</em><br>taza<span class="title-period">.</span></h1><div class="hero-rule"></div><p class="manifesto">No todos los cafés tienen que ser extraordinarios. <strong>Toda taza merece estar bien hecha.</strong></p><a href="#idea" class="button button-cream">Comenzar a leer <span aria-hidden="true">↓</span></a></div><div class="hero-bottom"><span>CALIDAD RENTABLE Y REPRODUCIBLE</span><span>REI SÁNCHEZ · 2026</span></div></div><div class="hero-right"><div class="photo-frame hero-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Barista_prepares_espresso_at_coffee_shop.jpg/1280px-Barista_prepares_espresso_at_coffee_shop.jpg" width="1280" height="853" sizes="(max-width: 780px) 100vw, 46vw" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Barista_prepares_espresso_at_coffee_shop.jpg/640px-Barista_prepares_espresso_at_coffee_shop.jpg 640w, https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Barista_prepares_espresso_at_coffee_shop.jpg/960px-Barista_prepares_espresso_at_coffee_shop.jpg 960w, https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Barista_prepares_espresso_at_coffee_shop.jpg/1280px-Barista_prepares_espresso_at_coffee_shop.jpg 1280w" alt="Profesional compactando café en un portafiltro antes de extraer un espresso" fetchpriority="high" referrerpolicy="no-referrer"><span class="photo-index">FIG. 01 / PREPARACIÓN</span></div><div class="hero-image-footer"><span>La calidad empieza antes de servir.</span><span>01 — 05</span></div></div></header>
+<header class="hero" id="inicio"><div class="hero-left"><div class="hero-topline"><span>CUADERNOS DE TRANSFORMACIÓN EMPRESARIAL</span><span>N.º 01 / INTEGRA · INTEGRA TECH</span></div><div class="hero-title"><p class="eyebrow eyebrow-light">Una decisión cotidiana. Una mirada ejecutiva.</p><h1>Una<br><em>buena</em><br>taza<span class="title-period">.</span></h1><div class="hero-rule"></div><p class="manifesto">No todos los cafés tienen que ser extraordinarios. <strong>Toda taza merece estar bien hecha.</strong></p><a href="#idea" class="button button-cream">Comenzar a leer <span aria-hidden="true">↓</span></a></div><div class="hero-bottom"><span>CALIDAD RENTABLE Y REPRODUCIBLE</span><span>REI SÁNCHEZ · 2026</span></div></div><div class="hero-right"><div class="photo-frame hero-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Barista_prepares_espresso_at_coffee_shop.jpg/1280px-Barista_prepares_espresso_at_coffee_shop.jpg" width="1280" height="853" sizes="(max-width: 780px) 100vw, 46vw" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Barista_prepares_espresso_at_coffee_shop.jpg/640px-Barista_prepares_espresso_at_coffee_shop.jpg 640w, https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Barista_prepares_espresso_at_coffee_shop.jpg/960px-Barista_prepares_espresso_at_coffee_shop.jpg 960w, https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Barista_prepares_espresso_at_coffee_shop.jpg/1280px-Barista_prepares_espresso_at_coffee_shop.jpg 1280w" alt="Profesional compactando café en un portafiltro antes de extraer un espresso" fetchpriority="high" referrerpolicy="no-referrer"><span class="photo-index">FIG. 01 / PREPARACIÓN</span></div><div class="hero-image-footer"><span>La calidad empieza antes de servir.</span><span>01 — 05</span></div></div></header>
+
+<section id="para-ti" class="role-entry" aria-labelledby="role-title">
+<div class="wrap">
+  <p class="role-entry-kicker">UNA BUENA TAZA · INTEGRA / INTEGRA TECH</p>
+  <h2 id="role-title">El mismo café. <em>Más valor para todos.</em></h2>
+  <p class="role-entry-intro">No necesitas servir café de especialidad ni cambiar tu sistema de ventas. El oficio se puede enseñar, la preparación se puede repetir y el resultado económico se puede medir. Elige por dónde empezar.</p>
+  <div class="role-grid">
+    <article class="role-card">
+      <span class="role-number">01 / QUIEN ATIENDE LA BARRA</span>
+      <h3>Preparo café.</h3>
+      <p>También vendes pan, postres o desayunos. Aprende una <strong>rutina sencilla para preparar una buena taza</strong>, sin convertirte en barista profesional ni hacer más lenta la atención.</p>
+      <a href="#metodo">Aprender la rutina de barra <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="role-card">
+      <span class="role-number">02 / QUIEN DIRIGE EL NEGOCIO</span>
+      <h3>Quiero ganar más.</h3>
+      <p>Una taza bien preparada y consistente <strong>ayuda a que el cliente quiera volver</strong>. Menos preparaciones repetidas, mejor experiencia y control del coste pueden <strong>mejorar tu rentabilidad</strong>, sin sacrificar velocidad. Compruébalo con tus números.</p>
+      <a href="#economia">Ver cuánto puede dejar cada taza <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="role-card">
+      <span class="role-number">03 / QUIEN SUMINISTRA EL CAFÉ</span>
+      <h3>Agrego valor a mi café.</h3>
+      <p>No ofrezcas únicamente un kilo y un precio. <strong>Entrega una herramienta gratuita a tus clientes</strong> para que preparen mejor el café que les vendes. Refuerza tu imagen comercial, diferencia tu propuesta y fortalece las relaciones con tu cartera.</p>
+      <a href="#valor-proveedor">Compartir valor con mis clientes <span aria-hidden="true">↗</span></a>
+    </article>
+  </div>
+  <div class="role-share" id="valor-proveedor">
+    <div>
+      <span class="share-kicker">PROVEEDORES · VALOR AÑADIDO</span>
+      <h3>Tu marca también se construye después de vender el café.</h3>
+      <p>Comparte este cuaderno gratuitamente con los establecimientos que atiendes. Puedes acompañar tus entregas y presentaciones comerciales con una herramienta práctica para la barra, sin exigir que tus clientes utilicen un sistema POS determinado.</p>
+      <a href="https://wa.me/?text=Te%20comparto%20Una%20buena%20taza%2C%20un%20cuaderno%20interactivo%20gratuito%20para%20mejorar%20la%20preparaci%C3%B3n%20del%20espresso%20y%20comprender%20su%20rendimiento%3A%20https%3A%2F%2Freisanchez-direccion-ejecutiva.netlify.app%2Funa-buena-taza%2F" target="_blank" rel="noopener noreferrer">Compartir el cuaderno por WhatsApp <span aria-hidden="true">↗</span></a>
+    </div>
+    <div>
+      <span class="share-kicker">NEGOCIOS · COMUNICACIÓN AL CLIENTE</span>
+      <h3>Una mejora real merece ser visible.</h3>
+      <p>Cuando el personal ya prepare el café con una rutina consistente, el negocio puede comunicar ese compromiso en su barra, mostrador o carta.</p>
+      <div class="share-example">
+        <p>«Aquí cuidamos cada taza: café bien preparado, todos los días».</p>
+        <small>Texto sugerido para un pequeño cartel. Debe describir una práctica que el establecimiento efectivamente realiza; no es una certificación.</small>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
 
 <section id="idea" class="chapter intro wrap"><div class="chapter-heading"><div class="chapter-no">01 / LA IDEA</div><div><p class="eyebrow">Del producto al resultado</p><h2>Una taza nunca<br>es <em>solo</em> una taza.</h2></div></div><div class="intro-split"><div class="intro-large"><p>En cada servicio convergen una compra, una receta, un equipo, un coste y una expectativa. La calidad no se decide únicamente en la molienda: se construye a lo largo de la operación.</p><p class="serif-quote">«Una experiencia reproducible vale más que un acierto excepcional que depende de una sola persona».</p></div><div class="intro-aside"><span class="aside-line"></span><p>Desde un quiosco hasta una cadena hotelera, no se trata de convertir cada negocio en una cafetería de especialidad. Se trata de que su equipo pueda repetir una buena experiencia y comprender lo que cuesta.</p><p class="aside-small">El criterio no es más sofisticación. Es más claridad operativa.</p></div></div><div class="journey" aria-label="Relación del café con la empresa"><div><span>01</span>Origen</div><i>→</i><div><span>02</span>Operación</div><i>→</i><div><span>03</span>Experiencia</div><i>→</i><div><span>04</span>Identidad</div><i>→</i><div><span>05</span>Recompra<small>Hipótesis a medir</small></div></div></section>
 
