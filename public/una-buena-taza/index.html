@@ -45,6 +45,18 @@
 .role-share a{font-size:.84rem;font-weight:700;text-underline-offset:4px}
 @media(max-width:850px){.role-grid{grid-template-columns:1fr}.role-card{padding:24px}.role-card h3{font-size:2.2rem}.role-share{grid-template-columns:1fr;gap:10px}}
 @media(max-width:480px){.role-entry{padding:38px 0}.role-entry h2{font-size:2.4rem}.role-card{padding:20px}.role-card p{font-size:.94rem}.role-share{margin-top:18px}}
+
+/* Sello transversal reutiliza la identidad INTEGRA TECH vigente sin rediseñar el cuaderno. */
+.ubt-affiliation{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin:0 0 22px;font-family:var(--sans)}
+.ubt-affiliation-integra{display:inline-flex;gap:10px;align-items:center;color:var(--ink);text-decoration:none}
+.ubt-affiliation-integra img{width:39px;height:39px;object-fit:contain;flex:none}
+.ubt-affiliation-name{font-size:13px;font-weight:800;letter-spacing:.09em;line-height:1.35}
+.ubt-affiliation small{display:block;letter-spacing:.01em;font-size:10px;font-weight:500;color:#495047;line-height:1.45}
+.ubt-affiliation-separator{height:39px;width:1px;background:#b8b2a6;flex:none}
+.ubt-affiliation-tech{display:flex;flex-direction:column;gap:2px}
+.ubt-tech-wordmark{display:inline-flex;gap:7px;align-items:center;font-size:13px;font-weight:800;letter-spacing:.08em;line-height:1.3}
+.ubt-tech-wordmark b{display:inline-flex;justify-content:center;align-items:center;padding:5px 6px 5px 8px;background:#D8C2FF;color:#2B1242;border:1px solid #E7D7FF;font-family:var(--mono);font-size:10px;font-weight:850;letter-spacing:.15em;line-height:1.1;clip-path:polygon(0 0,90% 0,100% 28%,100% 100%,10% 100%,0 72%)}
+@media(max-width:480px){.ubt-affiliation{gap:11px}.ubt-affiliation-separator{height:34px}.ubt-affiliation-integra img{width:34px;height:34px}.ubt-affiliation-name,.ubt-tech-wordmark{font-size:12px}.ubt-affiliation small{font-size:9px}}
 </style>
 </head>
 <body>
@@ -57,7 +69,17 @@
 
 <section id="para-ti" class="role-entry" aria-labelledby="role-title">
 <div class="wrap">
-  <p class="role-entry-kicker">UNA BUENA TAZA · INTEGRA / INTEGRA TECH</p>
+  <div class="ubt-affiliation" aria-label="Vinculación empresarial de Una buena taza">
+  <a class="ubt-affiliation-integra" href="/integra" aria-label="Conocer INTEGRA, transformación operativa">
+    <img src="/integra-logo.svg" width="39" height="39" alt="" loading="lazy">
+    <span class="ubt-affiliation-name">INTEGRA<small>Conocimiento y operación</small></span>
+  </a>
+  <span class="ubt-affiliation-separator" aria-hidden="true"></span>
+  <div class="ubt-affiliation-tech" aria-label="INTEGRA TECH: herramientas digitales de INTEGRA">
+    <span class="ubt-tech-wordmark">INTEGRA <b>TECH</b></span>
+    <small>Cuadernos y herramientas digitales</small>
+  </div>
+</div>
   <h2 id="role-title">El mismo café. <em>Más valor para todos.</em></h2>
   <p class="role-entry-intro">No necesitas servir café de especialidad ni cambiar tu sistema de ventas. El oficio se puede enseñar, la preparación se puede repetir y el resultado económico se puede medir. Elige por dónde empezar.</p>
   <div class="role-grid">
@@ -114,6 +136,6 @@
 
 <section class="closing"><div class="closing-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Baristas_serve_espresso_and_cappuccino_at_a_busy_cafe.jpg/1280px-Baristas_serve_espresso_and_cappuccino_at_a_busy_cafe.jpg" width="1280" height="852" sizes="(max-width: 780px) 100vw, 45vw" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Baristas_serve_espresso_and_cappuccino_at_a_busy_cafe.jpg/640px-Baristas_serve_espresso_and_cappuccino_at_a_busy_cafe.jpg 640w, https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Baristas_serve_espresso_and_cappuccino_at_a_busy_cafe.jpg/1280px-Baristas_serve_espresso_and_cappuccino_at_a_busy_cafe.jpg 1280w" loading="lazy" alt="Equipo de cafetería profesional sirviendo bebidas a clientes" referrerpolicy="no-referrer"></div><div class="closing-content"><div class="eyebrow eyebrow-light">DIRECCIÓN EJECUTIVA · INTEGRA</div><h2>Una buena taza.<br><em>Una operación que<br>puede sostenerla.</em></h2><p>La taza es el punto de partida. La transformación comienza cuando el propietario conoce sus números, el equipo domina el estándar y la experiencia deja de depender de la improvisación.</p><p>INTEGRA articula profesionalización operativa. Dirección Ejecutiva convierte prioridades en decisiones, responsabilidad y resultados. El Sello Valor aporta criterios en desarrollo; no constituye una certificación vigente.</p><a class="button button-cream" href="/contacto" style="margin-right:8px;margin-top:10px">Compartir una prioridad empresarial <span aria-hidden="true">↗</span></a><a class="button button-cream" href="https://cal.com/rei-sanchez-direccion-ejecutiva" target="_blank" rel="noopener noreferrer">Conversación de encaje ejecutivo <span aria-hidden="true">↗</span></a><a class="button button-cream" href="https://wa.me/573019900983?text=Hola%20Rei%2C%20le%C3%AD%20Una%20buena%20taza%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20c%C3%B3mo%20aplicar%20este%20enfoque%20en%20mi%20empresa." target="_blank" rel="noopener noreferrer" style="margin-left:8px;margin-top:10px" aria-label="Iniciar por WhatsApp una conversación sobre Una buena taza">Conversar por WhatsApp <span aria-hidden="true">↗</span></a></div></section>
 </main>
-<footer class="footer wrap"><div class="footer-top"><div><span class="footer-wordmark">RS.</span><p>SIMPLIFICAR PARA TRANSFORMAR</p></div><div class="footer-links"><a href="https://reisanchez-direccion-ejecutiva.netlify.app/" target="_blank" rel="noopener noreferrer">Dirección Ejecutiva ↗</a><a href="https://integra-operacion-mvp.vercel.app/" target="_blank" rel="noopener noreferrer">INTEGRA ↗</a><a href="https://cal.com/rei-sanchez-direccion-ejecutiva" target="_blank" rel="noopener noreferrer">Conversación ejecutiva ↗</a></div></div><div class="footer-bottom"><span>© 2026 REI SÁNCHEZ · CUADERNOS DE TRANSFORMACIÓN · 01</span><button type="button" id="credits-toggle" aria-expanded="false" aria-controls="image-credits">Créditos fotográficos +</button></div><div id="image-credits" hidden><p>Fotografías reutilizadas conforme a las licencias publicadas en Wikimedia Commons. Autor: Nenad Stojković (usuario Shixart1985), CC BY 2.0: <a href="https://commons.wikimedia.org/wiki/File:Barista_prepares_espresso_at_coffee_shop.jpg">preparación</a>, <a href="https://commons.wikimedia.org/wiki/File:Coffee_grinder_with_freshly_roasted_beans_in_an_artisan_cafe_setting.jpg">molienda</a>, <a href="https://commons.wikimedia.org/wiki/File:Espresso_coffee_pouring_from_retro_espresso_machine.jpg">extracción</a> y <a href="https://commons.wikimedia.org/wiki/File:Baristas_serve_espresso_and_cappuccino_at_a_busy_cafe.jpg">servicio</a>. Licencia: <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Foto de herramientas: <a href="https://commons.wikimedia.org/wiki/File:Espresso_Coffee_Gear.jpg">TheHolyCessna553</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Encuadre mediante CSS; originales acreditados en sus páginas.</p></div></footer>
+<footer class="footer wrap"><div class="footer-top"><div><span class="footer-wordmark">RS.</span><p>SIMPLIFICAR PARA TRANSFORMAR</p></div><div class="footer-links"><a href="https://reisanchez-direccion-ejecutiva.netlify.app/" target="_blank" rel="noopener noreferrer">Dirección Ejecutiva ↗</a><a href="/integra" aria-label="Conocer INTEGRA · transformación operativa">INTEGRA ↗</a><a href="https://www.instagram.com/reisanchez.direccion/" target="_blank" rel="noopener noreferrer" aria-label="Instagram oficial de Dirección Ejecutiva · Transformación · Autonomía">Instagram ↗</a><a href="https://cal.com/rei-sanchez-direccion-ejecutiva" target="_blank" rel="noopener noreferrer">Conversación ejecutiva ↗</a></div></div><div class="footer-bottom"><span>© 2026 REI SÁNCHEZ · CUADERNOS DE TRANSFORMACIÓN · 01</span><button type="button" id="credits-toggle" aria-expanded="false" aria-controls="image-credits">Créditos fotográficos +</button></div><div id="image-credits" hidden><p>Fotografías reutilizadas conforme a las licencias publicadas en Wikimedia Commons. Autor: Nenad Stojković (usuario Shixart1985), CC BY 2.0: <a href="https://commons.wikimedia.org/wiki/File:Barista_prepares_espresso_at_coffee_shop.jpg">preparación</a>, <a href="https://commons.wikimedia.org/wiki/File:Coffee_grinder_with_freshly_roasted_beans_in_an_artisan_cafe_setting.jpg">molienda</a>, <a href="https://commons.wikimedia.org/wiki/File:Espresso_coffee_pouring_from_retro_espresso_machine.jpg">extracción</a> y <a href="https://commons.wikimedia.org/wiki/File:Baristas_serve_espresso_and_cappuccino_at_a_busy_cafe.jpg">servicio</a>. Licencia: <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Foto de herramientas: <a href="https://commons.wikimedia.org/wiki/File:Espresso_Coffee_Gear.jpg">TheHolyCessna553</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Encuadre mediante CSS; originales acreditados en sus páginas.</p></div></footer>
 </body>
 </html>
