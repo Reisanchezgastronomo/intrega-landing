@@ -4,7 +4,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const url = "https://reisanchez-direccion-ejecutiva.netlify.app/integra";
+const url = "https://reisanchez-direccion-ejecutiva.netlify.app/masterity-ops";
 const browser = process.env.CHROME_BIN;
 if (!browser) throw Error("El navegador Chrome no está disponible para pruebas reales.");
 const profile = await mkdtemp(join(tmpdir(), "integra-nav-"));

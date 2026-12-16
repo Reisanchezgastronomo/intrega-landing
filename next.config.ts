@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   },
   // Route the public editorial HTML as a direct, shareable URL.
   async rewrites() {
-    return [{ source: "/una-buena-taza", destination: "/una-buena-taza/index.html" }];
+    return [{ source: "/una-buena-taza", destination: "/una-buena-taza/index.html" }, { source: "/masterity-ops", destination: "/integra.html" }];
   },
   // Enable React strict mode for better performance patterns
   reactStrictMode: true,

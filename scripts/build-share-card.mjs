@@ -1,5 +1,5 @@
 import sharp from "sharp";
-import { stat } from "node:fs/promises";
+import { stat, readFile } from "node:fs/promises";
 
 const source = "public/direccion-ejecutiva-portada.webp";
 const destination = "public/tarjeta-direccion.png";
@@ -45,3 +45,11 @@ if (size < 15000 || metadata.width !== 1200 || metadata.height !== 630 || metada
   throw new Error("Tarjeta social no supera el control de archivo PNG 1200×630");
 }
 console.log("Tarjeta Dirección Ejecutiva generada: " + size + " bytes.");
+
+// Corregir encuadre móvil sin mostrar la navegación incrustada de la portada original.
+const mobileHtml=await readFile("public/direccion-ejecutiva.html","utf8");
+const mobileMatch=mobileHtml.match(/--mobile-source:url\('data:image\/webp;base64,([A-Za-z0-9+/=]+)'\)/);
+if(!mobileMatch)throw Error("Fuente móvil de Dirección Ejecutiva ausente");
+const mobile=Buffer.from(mobileMatch[1],"base64");
+const mobileMd=await sharp(mobile).metadata();
+await sharp(mobile).extract({left:0,top:110,width:mobileMd.width,height:mobileMd.height-110}).webp({quality:90}).toFile("public/direccion-movil-v1.webp");

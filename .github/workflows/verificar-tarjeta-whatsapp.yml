@@ -82,8 +82,8 @@ jobs:
           from urllib.request import Request,urlopen
           from html.parser import HTMLParser
           import time,struct
-          url="https://reisanchez-direccion-ejecutiva.netlify.app/integra"
-          image="https://reisanchez-direccion-ejecutiva.netlify.app/tarjeta-integra.png"
+          url="https://reisanchez-direccion-ejecutiva.netlify.app/masterity-ops"
+          image="https://reisanchez-direccion-ejecutiva.netlify.app/tarjeta-masterity-ops-v1.png"
           hdr={"User-Agent":"facebookexternalhit/1.1"}
           class Parser(HTMLParser):
               def __init__(self): super().__init__();self.tags={}
@@ -96,7 +96,7 @@ jobs:
                       assert f.status==200,f.status
                       html=f.read().decode("utf-8","replace")
                   p=Parser();p.feed(html)
-                  assert p.tags.get("og:title")=="INTEGRA · Dirección de operaciones",p.tags.get("og:title")
+                  assert p.tags.get("og:title")=="MASTERITY OPS · Dirección de operaciones",p.tags.get("og:title")
                   assert p.tags.get("og:description")=="Dirigimos tu operación para fortalecer la rentabilidad sin perder tu identidad."
                   assert p.tags.get("og:image")==image,p.tags.get("og:image")
                   assert "VISTA PREVIA PRIVADA" not in html
