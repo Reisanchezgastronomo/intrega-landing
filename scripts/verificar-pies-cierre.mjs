@@ -25,7 +25,7 @@ try{
    await load("/direccion-ejecutiva.html");
    const info=await ev("(()=>{const p=document.querySelector('.sitefoot>div:last-child');const a=[...p.querySelectorAll('a')];return {gap:parseFloat(getComputedStyle(p).columnGap),row:parseFloat(getComputedStyle(p).rowGap),links:a.map(x=>({text:x.textContent,href:x.getAttribute('href'),h:x.getBoundingClientRect().height,valid:!!document.querySelector(x.getAttribute('href'))})),overflow:document.documentElement.scrollWidth>innerWidth+1}})()");
    assert(info.gap>=18&&info.row>=12&&info.links.length===3&&info.links.every(a=>a.h>=32&&a.valid)&&!info.overflow,"Pie DE "+width+": "+JSON.stringify(info));
-   await load("/integra.html");
+   await load("/masterity-ops");
    const a=await ev("(()=>{const a=[...document.querySelectorAll('.sitefoot a')].find(a=>a.textContent.trim()==='Contacto');if(!a)return null;a.scrollIntoView({block:'center',behavior:'instant'});const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;return {href:a.getAttribute('href'),x,y,hit:document.elementFromPoint(x,y)?.closest('a')===a}})()");
    assert(a&&a.href==="/contacto"&&a.hit,"Contacto OPS "+width+": "+JSON.stringify(a));
    await cmd("Input.dispatchMouseEvent",{type:"mousePressed",x:a.x,y:a.y,button:"left",clickCount:1});

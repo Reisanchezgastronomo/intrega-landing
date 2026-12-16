@@ -82,7 +82,7 @@ jobs:
           from urllib.request import Request,urlopen
           from html.parser import HTMLParser
           import time,struct
-          url="https://reisanchez-direccion-ejecutiva.netlify.app/integra"
+          url="https://reisanchez-direccion-ejecutiva.netlify.app/masterity-ops"
           image="https://reisanchez-direccion-ejecutiva.netlify.app/tarjeta-masterity-ops-v1.png"
           hdr={"User-Agent":"facebookexternalhit/1.1"}
           class Parser(HTMLParser):

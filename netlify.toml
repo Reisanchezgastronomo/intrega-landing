@@ -12,15 +12,27 @@
   status = 200
   force = true
 
-# INTEGRA: página independiente en el alojamiento existente, sin alterar Dirección Ejecutiva.
+# MASTERITY OPS: ruta comercial definitiva; compatibilidad de enlaces anteriores.
 [[redirects]]
   from = "/integra"
+  to = "/masterity-ops"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/integra/"
+  to = "/masterity-ops"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/masterity-ops"
   to = "/integra.html"
   status = 200
   force = true
 
 [[redirects]]
-  from = "/integra/"
+  from = "/masterity-ops/"
   to = "/integra.html"
   status = 200
   force = true

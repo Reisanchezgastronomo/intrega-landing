@@ -3,6 +3,17 @@
     {
       "source": "/",
       "destination": "/integra.html"
+    },
+    {
+      "source": "/masterity-ops",
+      "destination": "/integra.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/integra",
+      "destination": "/masterity-ops",
+      "permanent": true
     }
   ]
 }

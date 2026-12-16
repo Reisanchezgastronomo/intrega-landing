@@ -44,7 +44,7 @@ if (process.env.VERCEL_ENV === "preview") {
   const origin = "https://" + host;
   for(const [file,route,card] of [
     ["public/direccion-ejecutiva.html","/direccion-ejecutiva.html","/tarjeta-direccion.png"],
-    ["public/integra.html","/integra.html","/tarjeta-masterity-ops-v1.png"]
+    ["public/integra.html","/masterity-ops","/tarjeta-masterity-ops-v1.png"]
   ]) {
     let page=await readFile(file,"utf8");
     for(const [attr,key,url] of [["property","og:url",origin+route],["property","og:image",origin+card],["property","og:image:secure_url",origin+card],["name","twitter:image",origin+card]]) {
