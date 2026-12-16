@@ -1,5 +1,5 @@
 import sharp from "sharp";
-import { readFile, stat, copyFile } from "node:fs/promises";
+import { readFile, stat, copyFile, writeFile } from "node:fs/promises";
 // MASTERITY OPS: conservar la composición original; sustituir exclusivamente la firma gráfica.
 const html=await readFile("public/integra.html","utf8");
 const source=html.match(/data-source="data:image\/webp;base64,([A-Za-z0-9+/=]+)"/);
@@ -34,4 +34,27 @@ for(const [name,asset] of [["masterity-ops","MASTERITY_OPS_web.png"],["direccion
   await sharp(symbol).resize(size,size,{fit:"contain",background:{r:0,g:0,b:0,alpha:0}}).png().toFile(output);
   const a=await sharp(output).metadata();if(a.width!==size||a.height!==size||a.format!=="png")throw Error("Favicon inválido: "+output);
  }
+}
+
+// Las tarjetas de revisión deben resolverse en el mismo despliegue que la página.
+ // Netlify conserva siempre los metadatos canónicos de producción y la tarjeta DE aprobada.
+if (process.env.VERCEL_ENV === "preview") {
+  const host = process.env.VERCEL_BRANCH_URL || (process.env.VERCEL_GIT_COMMIT_REF === "candidate/cierre-direccion-masterity-ops-20261216" ? "integra-operacion-mvp-git-candidate-cierre-d-c3c085-rei-sanchez.vercel.app" : process.env.VERCEL_URL);
+  if (!host || !/^[a-z0-9.-]+\.vercel\.app$/i.test(host)) throw Error("Host de revisión Vercel no válido");
+  const origin = "https://" + host;
+  for(const [file,route,card] of [
+    ["public/direccion-ejecutiva.html","/direccion-ejecutiva.html","/tarjeta-direccion.png"],
+    ["public/integra.html","/integra.html","/tarjeta-masterity-ops-v1.png"]
+  ]) {
+    let page=await readFile(file,"utf8");
+    for(const [attr,key,url] of [["property","og:url",origin+route],["property","og:image",origin+card],["property","og:image:secure_url",origin+card],["name","twitter:image",origin+card]]) {
+      const marker='<meta '+attr+'="'+key+'" content="';
+      const start=page.indexOf(marker);
+      if(start<0)throw Error("Metadato social ausente: "+key);
+      const begin=start+marker.length,end=page.indexOf('"',begin);
+      page=page.slice(0,begin)+url+page.slice(end);
+    }
+    await writeFile(file,page,"utf8");
+    console.log("Tarjeta revisión: "+origin+card+" · "+route);
+  }
 }
