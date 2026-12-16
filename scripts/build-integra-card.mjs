@@ -22,3 +22,16 @@ await copyFile(dest,"public/tarjeta-integra.png"); // Compatibilidad con enlaces
 const info=await sharp(dest).metadata();
 if((await stat(dest)).size<25000||info.width!==1200||info.height!==630||info.format!=="png")throw Error("Tarjeta PNG inválida");
 console.log("MASTERITY OPS: portada, recorte móvil y tarjeta 1200×630 generados");
+
+// Favicon: recorte del símbolo de laminado de las firmas aprobadas, sin redibujarlo.
+for(const [name,asset] of [["masterity-ops","MASTERITY_OPS_web.png"],["direccion-ejecutiva","MASTERITY_web.png"]]){
+ const path="public/una-buena-taza/assets/"+asset;
+ const m=await sharp(path).metadata();
+ const region={left:Math.round(m.width*.22),top:Math.round(m.height*.09),width:Math.round(m.width*.56),height:Math.round(m.height*.44)};
+ const symbol=await sharp(path).extract(region).png().toBuffer();
+ for(const [size,suffix] of [[32,"favicon"],[180,"touch"]]){
+  const output="public/"+name+"-"+suffix+"-v1.png";
+  await sharp(symbol).resize(size,size,{fit:"contain",background:{r:0,g:0,b:0,alpha:0}}).png().toFile(output);
+  const a=await sharp(output).metadata();if(a.width!==size||a.height!==size||a.format!=="png")throw Error("Favicon inválido: "+output);
+ }
+}
