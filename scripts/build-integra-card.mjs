@@ -58,3 +58,40 @@ if (process.env.VERCEL_ENV === "preview") {
     console.log("Tarjeta revisión: "+origin+card+" · "+route);
   }
 }
+
+// Optimización de entrega: conservar originales en el repositorio y las tarjetas intactas.
+// El navegador no necesita recibir los originales utilizados únicamente durante la compilación.
+const blank="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+for(const [file,desktop] of [["public/direccion-ejecutiva.html","/direccion-ejecutiva-portada-v2.webp"],["public/integra.html","/masterity-ops-portada-v1.webp"]]){
+ let page=await readFile(file,"utf8");
+ const before=Buffer.byteLength(page);
+ const de=file.includes("direccion-ejecutiva");
+ const heroTag=page.match(/<div class="approved-hero">(<img\b[^>]*>)/);
+ if(!heroTag)throw Error("Portada ausente "+file);
+ let tag=heroTag[1];
+ if(de){
+  const embedded=tag.match(/src="data:image\/webp;base64,([A-Za-z0-9+/=]+)"/);
+  if(!embedded)throw Error("Original DE ausente");
+  await writeFile("public"+desktop,Buffer.from(embedded[1],"base64"));
+ }
+ tag=tag.replace(/\sdata-source="data:image\/webp;base64,[A-Za-z0-9+/=]+"/,"").replace(/\bsrc="[^"]+"/,'src="'+blank+'"');
+ page=page.replace(heroTag[1],'<picture><source media="(min-width:701px)" srcset="'+desktop+'">'+tag+'</picture>');
+ page=page.replaceAll(".approved-hero>img{",".approved-hero>picture>img{");
+ page=page.replace(/;--mobile-source:url\('data:image\/webp;base64,[A-Za-z0-9+/=]+'\)/g,"");
+ if(!de){
+  const logoPath="public/una-buena-taza/assets/MASTERITY_OPS_web.png";
+  const compact=await sharp(logoPath).resize({width:560,withoutEnlargement:true}).webp({quality:92,alphaQuality:100}).toBuffer();
+  await writeFile("public/masterity-ops-firma-v2.webp",compact);
+  if(compact.length>100000)throw Error("Firma móvil excede 100 KB");
+  page=page.replace('src="/una-buena-taza/assets/MASTERITY_OPS_web.png"','src="/masterity-ops-firma-v2.webp"');
+  const editorial=page.match(/src="data:image\/webp;base64,([A-Za-z0-9+/=]+)"(?= alt="Pabellón venezolano)/);
+  if(!editorial)throw Error("Original editorial ausente");
+  await writeFile("public/masterity-ops-sello-valor-v2.webp",Buffer.from(editorial[1],"base64"));
+  page=page.replace(editorial[0],'src="/masterity-ops-sello-valor-v2.webp"');
+  console.log("PERF firma OPS: 717347 -> "+compact.length+" bytes");
+ }
+ const after=Buffer.byteLength(page);
+ if(after>65000)throw Error("HTML excede presupuesto de 65 KB: "+file+" "+after);
+ await writeFile(file,page,"utf8");
+ console.log("PERF HTML "+file+": "+before+" -> "+after+" bytes");
+}

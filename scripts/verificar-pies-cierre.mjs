@@ -19,7 +19,20 @@ try{
  async function cmd(method,params={}){const id=++seq;const p=new Promise((resolve,reject)=>pending.set(id,{resolve,reject}));ws.send(JSON.stringify({id,method,params}));return Promise.race([p,delay(10000).then(()=>{throw Error("Timeout "+method)})])}
  async function ev(expression){const r=await cmd("Runtime.evaluate",{expression,returnByValue:true,awaitPromise:true});assert(!r.exceptionDetails,"JS "+JSON.stringify(r.exceptionDetails));return r.result.value}
  async function load(path){await cmd("Page.navigate",{url:origin+path});for(let i=0;i<50;i++){if(await ev("document.readyState==='complete' && location.pathname==="+JSON.stringify(path)))return;await delay(200)}throw Error("No cargó "+path)}
- await cmd("Page.enable");await cmd("Runtime.enable");
+ await cmd("Page.enable");await cmd("Runtime.enable");await cmd("Network.enable");await cmd("Network.setCacheDisabled",{cacheDisabled:true});
+ // Prueba sintética móvil: red limitada y CPU 4x; sin confundir con medición de campo.
+ await cmd("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ await cmd("Network.emulateNetworkConditions",{offline:false,latency:150,downloadThroughput:200000,uploadThroughput:93750});
+ await cmd("Emulation.setCPUThrottlingRate",{rate:4});
+ await cmd("Page.addScriptToEvaluateOnNewDocument",{source:`window.__perf={lcp:0,cls:0};try{new PerformanceObserver(l=>{for(const e of l.getEntries())window.__perf.lcp=e.startTime}).observe({type:"largest-contentful-paint",buffered:true});new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__perf.cls+=e.value}).observe({type:"layout-shift",buffered:true})}catch{}`});
+ for(const path of ["/direccion-ejecutiva.html","/masterity-ops"]){
+  await load(path);await delay(1200);
+  const p=await ev(`(()=>{const n=performance.getEntriesByType("navigation")[0];const r=performance.getEntriesByType("resource");return {html:n.decodedBodySize,transfer:n.transferSize,lcp:Math.round(window.__perf.lcp),cls:window.__perf.cls,desktopFetched:r.some(x=>/direccion-ejecutiva-portada-v2|masterity-ops-portada-v1/.test(x.name)),logoFetched:r.some(x=>x.name.includes("MASTERITY_OPS_web.png")),resources:r.filter(x=>x.name.startsWith(location.origin)).map(x=>({url:new URL(x.name).pathname,bytes:x.transferSize}))}})()`);
+  assert(p.html>0&&p.html<=65000&&!p.desktopFetched&&!p.logoFetched,"Presupuesto móvil "+path+": "+JSON.stringify(p));
+  console.log("PERF móvil 390px 1.6Mbps 150ms CPU4x "+path+" "+JSON.stringify(p));
+ }
+ await cmd("Network.emulateNetworkConditions",{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
+ await cmd("Emulation.setCPUThrottlingRate",{rate:1});
  for(const width of [320,390,768,1440]){
    await cmd("Emulation.setDeviceMetricsOverride",{width,height:900,deviceScaleFactor:1,mobile:width<701});
    await load("/direccion-ejecutiva.html");

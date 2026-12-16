@@ -63,6 +63,9 @@ jobs:
           for icon in masterity-ops-favicon-v1.png direccion-ejecutiva-favicon-v1.png masterity-ops-touch-v1.png direccion-ejecutiva-touch-v1.png; do
             curl --fail --silent "http://127.0.0.1:3000/$icon" >/dev/null
           done
+          for asset in direccion-ejecutiva-portada-v2.webp masterity-ops-firma-v2.webp masterity-ops-sello-valor-v2.webp; do
+            curl --fail --silent "http://127.0.0.1:3000/$asset" >/dev/null
+          done
           ls -lh preview
       - name: Guardar capturas para revisión
         uses: actions/upload-artifact@v4
