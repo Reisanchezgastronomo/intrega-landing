@@ -49,9 +49,16 @@ jobs:
             sleep 1
           done
           curl --fail http://127.0.0.1:3000/ >/dev/null
-          "$BROWSER" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --screenshot=preview/home-escritorio.png --window-size=1440,7500 --virtual-time-budget=1500 http://127.0.0.1:3000/ >/dev/null 2>&1
-          "$BROWSER" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --screenshot=preview/home-movil.png --window-size=390,8000 --virtual-time-budget=1500 http://127.0.0.1:3000/ >/dev/null 2>&1
+          "$BROWSER" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --screenshot=preview/home-escritorio.png --window-size=1440,7500 --virtual-time-budget=1500 http://127.0.0.1:3000/direccion-ejecutiva.html >/dev/null 2>&1
+          "$BROWSER" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --screenshot=preview/home-movil.png --window-size=390,8000 --virtual-time-budget=1500 http://127.0.0.1:3000/direccion-ejecutiva.html >/dev/null 2>&1
           "$BROWSER" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --screenshot=preview/contacto.png --window-size=1440,1000 --virtual-time-budget=1500 http://127.0.0.1:3000/contacto >/dev/null 2>&1
+          curl --fail http://127.0.0.1:3000/integra.html >/dev/null
+          curl --fail http://127.0.0.1:3000/masterity-ops-portada-v1.webp >/dev/null
+          curl --fail http://127.0.0.1:3000/masterity-ops-movil-v1.webp >/dev/null
+          curl --fail http://127.0.0.1:3000/direccion-movil-v1.webp >/dev/null
+          curl --fail http://127.0.0.1:3000/tarjeta-masterity-ops-v1.png >/dev/null
+          "$BROWSER" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --screenshot=preview/masterity-ops-escritorio.png --window-size=1440,1600 --virtual-time-budget=1500 http://127.0.0.1:3000/integra.html >/dev/null 2>&1
+          "$BROWSER" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --screenshot=preview/masterity-ops-movil.png --window-size=390,1600 --virtual-time-budget=1500 http://127.0.0.1:3000/integra.html >/dev/null 2>&1
           ls -lh preview
       - name: Guardar capturas para revisión
         uses: actions/upload-artifact@v4

@@ -1,24 +1,24 @@
 import sharp from "sharp";
-import { readFile, stat } from "node:fs/promises";
-// Tarjeta WhatsApp INTEGRA, generada desde la portada original aprobada.
-const html = await readFile("public/integra.html","utf8");
-const match = html.match(/<div class="approved-hero"><img src="data:image\/webp;base64,([A-Za-z0-9+/=]+)"/);
-if (!match) throw new Error("No se encontró la portada original INTEGRA");
-const source=Buffer.from(match[1],"base64");
-const dimensions=await sharp(source).metadata();
-if(dimensions.width!==1672||dimensions.height!==941) throw new Error("Portada INTEGRA no coincide con la versión aprobada");
-const photo=await sharp(source).resize({width:1200}).extract({left:0,top:0,width:1200,height:630}).png().toBuffer();
-const svg=[
-'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">',
-'<defs><linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#f9f4f4"/><stop offset="0.80" stop-color="#f9f4f4"/><stop offset="1" stop-color="#f9f4f4" stop-opacity="0"/></linearGradient></defs>',
-'<rect x="66" y="349" width="575" height="118" fill="url(#fade)"/>',
-'<g font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" fill="#211c1c">',
-'<text x="72" y="385">Dirigimos tu operación para fortalecer</text>',
-'<text x="72" y="414">la rentabilidad sin perder tu identidad.</text>',
-'</g></svg>'
-].join("");
-await sharp(photo).composite([{input:Buffer.from(svg)}]).png({compressionLevel:9}).toFile("public/tarjeta-integra.png");
-const size=(await stat("public/tarjeta-integra.png")).size;
-const md=await sharp("public/tarjeta-integra.png").metadata();
-if(size<25000||md.width!==1200||md.height!==630||md.format!=="png") throw new Error("Tarjeta PNG inválida");
-console.log("Tarjeta INTEGRA 1200×630 verificada: "+size+" bytes");
+import { readFile, stat, copyFile } from "node:fs/promises";
+// MASTERITY OPS: conservar la composición original; sustituir exclusivamente la firma gráfica.
+const html=await readFile("public/integra.html","utf8");
+const source=html.match(/data-source="data:image\/webp;base64,([A-Za-z0-9+/=]+)"/);
+const mobile=html.match(/--mobile-source:url\('data:image\/webp;base64,([A-Za-z0-9+/=]+)'\)/);
+if(!source||!mobile)throw Error("Fuentes aprobadas ausentes");
+const original=Buffer.from(source[1],"base64");
+const md=await sharp(original).metadata();
+if(md.width!==1672||md.height!==941)throw Error("Dimensiones de portada no coinciden");
+const logo=await sharp("public/una-buena-taza/assets/MASTERITY_OPS_web.png").trim().resize({width:360,height:118,fit:"inside",withoutEnlargement:true}).png().toBuffer();
+const clear=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="480" height="150"><defs><linearGradient id="x"><stop offset="0" stop-color="#f7f3f2"/><stop offset=".88" stop-color="#f7f3f2"/><stop offset="1" stop-color="#f7f3f2" stop-opacity="0"/></linearGradient><linearGradient id="y" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="white"/><stop offset=".78" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient><mask id="m"><rect width="480" height="150" fill="url(#y)"/></mask></defs><rect width="480" height="150" fill="url(#x)" mask="url(#m)"/></svg>');
+const hero=await sharp(original).composite([{input:clear,left:0,top:0},{input:logo,left:83,top:5}]).webp({quality:95}).toBuffer();
+await sharp(hero).toFile("public/masterity-ops-portada-v1.webp");
+const m=Buffer.from(mobile[1],"base64"), mm=await sharp(m).metadata();
+await sharp(m).extract({left:0,top:110,width:mm.width,height:mm.height-110}).webp({quality:90}).toFile("public/masterity-ops-movil-v1.webp");
+const photo=await sharp(hero).resize({width:1200}).extract({left:0,top:0,width:1200,height:630}).png().toBuffer();
+const svg=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#f9f4f4"/><stop offset=".80" stop-color="#f9f4f4"/><stop offset="1" stop-color="#f9f4f4" stop-opacity="0"/></linearGradient></defs><rect x="66" y="349" width="575" height="118" fill="url(#fade)"/><g font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" fill="#211c1c"><text x="72" y="385">Dirigimos tu operación para fortalecer</text><text x="72" y="414">la rentabilidad sin perder tu identidad.</text></g></svg>');
+const dest="public/tarjeta-masterity-ops-v1.png";
+await sharp(photo).composite([{input:svg}]).png({compressionLevel:9}).toFile(dest);
+await copyFile(dest,"public/tarjeta-integra.png"); // Compatibilidad con enlaces compartidos anteriores.
+const info=await sharp(dest).metadata();
+if((await stat(dest)).size<25000||info.width!==1200||info.height!==630||info.format!=="png")throw Error("Tarjeta PNG inválida");
+console.log("MASTERITY OPS: portada, recorte móvil y tarjeta 1200×630 generados");
